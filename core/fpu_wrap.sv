@@ -90,11 +90,18 @@ module fpu_wrap
             '{default: unsigned'(LAT_REDUCTION)} // REDUCTION
         },
         UnitTypes: '{
-            '{default: fpnew_pkg::PARALLEL},  // ADDMUL
-            '{default: fpnew_pkg::MERGED},  // DIVSQRT
-            '{default: fpnew_pkg::PARALLEL},  // NONCOMP
-            '{default: fpnew_pkg::MERGED}
-        },  // CONV
+            '{default: fpnew_pkg::PARALLEL}, // ADDMUL
+            '{default: fpnew_pkg::MERGED},   // DIVSQRT
+            '{default: fpnew_pkg::PARALLEL}, // NONCOMP
+            '{default: fpnew_pkg::MERGED},   // CONV
+            '{
+              fpnew_pkg::unit_type_t'(DISABLED),
+              fpnew_pkg::unit_type_t'(DISABLED),
+              fpnew_pkg::unit_type_t'(PARALLEL), // FP16
+              fpnew_pkg::unit_type_t'(DISABLED),
+              fpnew_pkg::unit_type_t'(DISABLED)
+            }  // REDUCTION
+        },
         PipeConfig: fpnew_pkg::DISTRIBUTED
     };
 
@@ -395,7 +402,7 @@ module fpu_wrap
           fpu_srcfmt_d    = fpnew_pkg::FP64;  // Cast from FP64
         end
         VFREDSUM: begin
-          fpu_op_d     = fpnew_pkg::FREDSUM;
+          fpu_op_d        = fpnew_pkg::FREDSUM;
           vec_replication = 1'b0;  // no replication for reduction
         end
         // No changes per default

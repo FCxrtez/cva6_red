@@ -761,9 +761,11 @@ module decoder
                   endcase
                 end
                 5'b11100: begin
-                  instruction_o.op = ariane_pkg::VFREDSUM, // vfredsum.vfmt - Vectorial FP Reduction Sum
+                  instruction_o.op = ariane_pkg::VFREDSUM; // vfredsum.vfmt - Vectorial FP Reduction Sum
+                  instruction_o.rs2 = '0;
                   check_fprm = 1'b1;
                   allow_replication = 1'b0;  // R must not be set
+                  if (instr.rvftype.)
                 end
                 default: illegal_instr = 1'b1;
               endcase

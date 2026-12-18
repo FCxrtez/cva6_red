@@ -557,7 +557,7 @@ package ariane_pkg;
   // -------------------------------
   // function used in instr_trace svh
   // is_rs1_fpr function is kept to allow cva6 compilation with instr_trace feature
-  function automatic logic  (input fu_op op);
+  function automatic logic is_rs1_fpr (input fu_op op);
     unique case (op) inside
       [FMUL : FNMADD],  // Computational Operations (except ADD/SUB)
       FCVT_F2I,  // Float-Int Casts
@@ -583,7 +583,7 @@ package ariane_pkg;
       FCVT_F2F,  // Vectorial F2F Conversions require target
       [FSGNJ : FMV_F2X],  // Sign Injections and moves mapped to SGNJ
       FCMP,  // Comparisons
-      [VFMIN : VFREDSUM]:
+      [VFMIN : VFCPKCD_D]:
       return 1'b1;  // Additional Vectorial FP ops
       default: return 1'b0;  // all other ops
     endcase
